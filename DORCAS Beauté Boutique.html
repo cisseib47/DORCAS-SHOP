@@ -1,0 +1,773 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>DORCAS Beauté Boutique</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Concept : boutique de beauté en application mobile. Fond rose poudré, prune profonde comme seule couleur forte, or discret pour les détails. Navigation en barre basse, contenu en cartes douces. */
+:root{
+  --bg:#FBF2F0; --surface:#FFFFFF; --surface2:#F7E5E7; --ink:#2B1A24; --muted:#775F6A;
+  --accent:#7B2D58; --accent-ink:#FFFFFF; --blush:#F2CFD6; --gold:#B8863F; --line:#EBD6D9;
+  --good:#2E7D5B; --bad:#B3303F; --shadow:0 10px 28px rgba(123,45,88,.13);
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1B1116; --surface:#281B22; --surface2:#34242D; --ink:#F8EBEE; --muted:#BBA5AD;
+  --accent:#E9A3C1; --accent-ink:#2B1020; --blush:#4B2B3B; --gold:#DDB673; --line:#412E38;
+  --good:#6CCB9B; --bad:#FF8A98; --shadow:0 10px 28px rgba(0,0,0,.45); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1B1116; --surface:#281B22; --surface2:#34242D; --ink:#F8EBEE; --muted:#BBA5AD;
+  --accent:#E9A3C1; --accent-ink:#2B1020; --blush:#4B2B3B; --gold:#DDB673; --line:#412E38;
+  --good:#6CCB9B; --bad:#FF8A98; --shadow:0 10px 28px rgba(0,0,0,.45); color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden;max-width:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;overscroll-behavior-x:none}
+body,main,header,nav,section{max-width:100%}
+a,button,input,select,textarea,label,summary{touch-action:manipulation}
+input,select,textarea{font-size:16px}
+.tagp{pointer-events:none}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 96px;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:700;line-height:1.05;text-wrap:balance}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.num{font-variant-numeric:tabular-nums}
+
+/* En-tête */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.brand{font-family:var(--display);font-weight:700;font-size:1.9rem;letter-spacing:.12em;text-decoration:none;color:var(--accent);line-height:1}
+.brand small{display:block;font-family:var(--body);font-weight:500;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.icon-btn{position:relative;width:46px;height:46px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;text-decoration:none}
+.icon-btn svg{width:22px;height:22px}
+.badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-size:.72rem;font-weight:700;display:grid;place-items:center}
+.badge[hidden]{display:none}
+.bump{animation:bump .5s ease}
+@keyframes bump{40%{transform:scale(1.5)}100%{transform:scale(1)}}
+
+/* Vues */
+.view{padding-bottom:24px}
+.view h2.title{font-size:2.3rem;margin:8px 0 14px}
+.view h2.title i{color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){
+  .view:not([hidden]) .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+  .view:not([hidden]) .rise:nth-child(2){animation-delay:.08s}
+  .view:not([hidden]) .rise:nth-child(3){animation-delay:.16s}
+  .view:not([hidden]) .rise:nth-child(4){animation-delay:.24s}
+  .view:not([hidden]) .rise:nth-child(5){animation-delay:.32s}
+}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* Accueil : bandeau principal */
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:30px 22px 26px;background:linear-gradient(150deg,var(--blush),var(--surface2) 55%,var(--surface));border:1px solid var(--line);min-height:340px;isolation:isolate}
+.hero .eyebrow{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.hero h1{font-size:clamp(3.2rem,15vw,6.4rem);letter-spacing:.06em;color:var(--accent);margin:10px 0 6px}
+.hero h1 em{display:block;font-size:.36em;letter-spacing:.02em;color:var(--ink);font-weight:600;margin-top:4px}
+.hero p.lead{max-width:30ch;color:var(--muted);font-size:1.02rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);box-shadow:var(--shadow)}
+.btn.ghost{background:var(--surface);border:1px solid var(--line)}
+.btn.wa{background:#1FA855;color:#fff;box-shadow:0 10px 24px rgba(31,168,85,.28)}
+.btn[aria-disabled="true"]{opacity:.55;box-shadow:none}
+.btn svg{width:20px;height:20px}
+.float-art{position:absolute;right:-6px;bottom:-8px;width:min(54%,260px);height:78%;z-index:-1;pointer-events:none}
+.float-art svg{position:absolute;width:44%;height:auto;filter:drop-shadow(0 14px 14px rgba(43,26,36,.18))}
+.float-art svg:nth-child(1){left:2%;bottom:6%;animation:floaty 6s ease-in-out infinite}
+.float-art svg:nth-child(2){left:30%;bottom:34%;width:50%;animation:floaty 7s ease-in-out -2s infinite}
+.float-art svg:nth-child(3){right:0;bottom:2%;animation:floaty 5.5s ease-in-out -4s infinite}
+.blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;z-index:-2;animation:drift 12s ease-in-out infinite alternate}
+.blob.a{width:200px;height:200px;background:var(--accent);top:-60px;left:-50px;opacity:.22}
+.blob.b{width:180px;height:180px;background:var(--gold);bottom:-50px;right:30%;opacity:.25;animation-delay:-5s}
+@keyframes floaty{50%{transform:translateY(-14px) rotate(3deg)}}
+@keyframes drift{to{transform:translate(40px,30px) scale(1.15)}}
+
+/* Bandeau défilant */
+.marquee{margin:16px 0;overflow:hidden;border-block:1px solid var(--line);padding:10px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:slide 26s linear infinite;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.marquee span{margin:0 18px}.marquee span::before{content:"✦";color:var(--gold);margin-right:36px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+.sec{margin-top:30px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.sec-head h2{font-size:1.9rem}
+.sec-head a{font-size:.88rem;font-weight:700;color:var(--accent)}
+
+/* Catégories en tuiles */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.cat-tile{position:relative;overflow:hidden;border-radius:20px;background:var(--surface);border:1px solid var(--line);padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:128px;transition:transform .25s,box-shadow .25s}
+.cat-tile:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.cat-tile svg{width:54px;height:54px;transition:transform .35s}
+.cat-tile:hover svg{transform:rotate(-8deg) scale(1.1)}
+.cat-tile b{font-family:var(--display);font-size:1.3rem;font-weight:700}
+.cat-tile span{font-size:.8rem;color:var(--muted)}
+
+/* Carrousel */
+.slider{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.slider::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(86%,420px);min-width:0;scroll-snap-align:start;border-radius:24px;padding:22px;min-height:170px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;text-align:left;position:relative;overflow:hidden}
+.slide h3{font-size:1.8rem;color:#fff}
+.slide span{font-size:.9rem;opacity:.92}
+.slide svg{position:absolute;right:10px;top:10px;width:92px;height:92px;opacity:.9;transition:transform .5s}
+.slide:hover svg{transform:rotate(8deg) scale(1.08)}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:width .3s,background .3s}
+.dots i.on{width:22px;border-radius:4px;background:var(--accent)}
+
+/* Rangée produits (accueil) */
+.hrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px;scrollbar-width:thin}
+.hrow .card{flex:0 0 min(46%,200px);scroll-snap-align:start}
+
+/* Cartes produit */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{position:relative;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.art{position:relative;display:grid;place-items:center;aspect-ratio:1/1;width:100%;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--t) 30%,var(--surface)),color-mix(in srgb,var(--t) 12%,var(--surface)) 70%)}
+.art svg{width:58%;height:58%;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.card:hover .art svg{transform:translateY(-6px) scale(1.07) rotate(-3deg)}
+.tagp{position:absolute;left:10px;top:10px;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;background:var(--surface);color:var(--accent);padding:4px 9px;border-radius:999px}
+.fav{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;background:var(--surface);display:grid;place-items:center;border:1px solid var(--line)}
+.fav svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;transition:transform .3s}
+.fav[aria-pressed="true"] svg{fill:var(--accent);stroke:var(--accent);animation:pop .45s ease}
+@keyframes pop{40%{transform:scale(1.5)}100%{transform:scale(1)}}
+.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
+.info h3{font-family:var(--body);font-size:.95rem;font-weight:700;line-height:1.25}
+.info .cat{font-size:.76rem;color:var(--muted)}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
+.price{font-weight:700;font-size:.95rem}
+.price small{font-weight:500;color:var(--muted);font-size:.7rem}
+.add{width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;transition:transform .2s;flex:none}
+.add:active{transform:scale(.85)}
+.add svg{width:20px;height:20px}
+
+/* Boutique : outils */
+.tools{display:grid;gap:10px;margin-bottom:12px}
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted)}
+.field,.search input{width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.search input{padding-left:44px;border-radius:999px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:500;transition:background .2s,color .2s}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.88rem;color:var(--muted);margin-bottom:10px}
+.meta select{width:auto;min-height:40px;padding:6px 12px}
+.empty{text-align:center;padding:44px 16px;color:var(--muted);display:grid;gap:14px;justify-items:center}
+.empty svg{width:84px;height:84px;opacity:.9}
+.note{font-size:.8rem;color:var(--muted);text-align:center;margin-top:20px}
+
+/* Panier */
+.lines{display:grid;gap:10px}
+.line{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px}
+.line .art{aspect-ratio:1/1;border-radius:14px}
+.line .art svg{width:70%;height:70%}
+.line h3{font-family:var(--body);font-size:.92rem;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.line .price{font-size:.88rem;color:var(--muted);font-weight:500}
+.qty{display:flex;align-items:center;gap:2px;background:var(--surface2);border-radius:999px;padding:3px}
+.qty button{width:36px;height:36px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-weight:700;font-size:1.1rem}
+.qty output{min-width:26px;text-align:center;font-weight:700}
+.rm{font-size:.76rem;color:var(--bad);text-decoration:underline;margin-top:4px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin:18px 4px 4px;font-size:1.05rem}
+.sum b{font-family:var(--display);font-size:2rem;color:var(--accent)}
+.panel{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:18px;display:grid;gap:12px}
+.panel h3{font-size:1.6rem}
+.panel label{display:grid;gap:5px;font-size:.84rem;font-weight:700}
+.panel label span{font-weight:400;color:var(--muted)}
+.err{color:var(--bad);font-size:.82rem;min-height:1.1em}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.help{font-size:.82rem;color:var(--muted)}
+
+/* Rendez-vous */
+.wrapc{flex-wrap:wrap;overflow:visible}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.svc{position:relative;text-align:left;display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:18px;background:var(--surface);border:1.5px solid var(--line);min-height:104px;transition:transform .2s,border-color .2s,background .2s}
+.svc:hover{transform:translateY(-3px)}
+.svc b{font-family:var(--display);font-size:1.25rem;line-height:1.1}
+.svc span{font-size:.78rem;color:var(--muted)}
+.svc[aria-pressed="true"]{border-color:var(--accent);background:var(--surface2)}
+.svc[aria-pressed="true"]::after{content:"✓";position:absolute;right:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:.8rem;font-weight:700;animation:pop .4s ease}
+.rdv-info{margin-top:16px;display:grid;gap:4px;text-align:center;color:var(--muted);font-size:.9rem}
+.promo-rdv{display:grid;gap:10px;border-radius:26px;padding:22px 20px;background:linear-gradient(135deg,var(--blush),var(--surface2));border:1px solid var(--line);position:relative;overflow:hidden}
+.promo-rdv h2{font-size:2rem}
+.promo-rdv p{color:var(--muted);max-width:34ch}
+.promo-rdv .svc-mini{display:flex;flex-wrap:wrap;gap:6px}
+.promo-rdv .svc-mini span{padding:5px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.8rem;font-weight:500}
+
+/* Contact */
+.contact{margin-top:30px;border-radius:26px;background:var(--accent);color:var(--accent-ink);padding:24px 20px;display:grid;gap:10px;position:relative;overflow:hidden}
+.contact h2{font-size:2rem;color:var(--accent-ink)}
+.contact p{opacity:.92}
+.contact .tel{font-family:var(--display);font-size:2.1rem;font-weight:700;letter-spacing:.04em}
+.contact .btn.ghost{background:transparent;color:var(--accent-ink);border-color:color-mix(in srgb,var(--accent-ink) 50%,transparent)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.why div{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px}
+.why b{font-family:var(--display);font-size:1.35rem;display:block}
+.why p{font-size:.9rem;color:var(--muted)}
+
+/* Barre de navigation basse */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:55;padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
+  background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.tabs ul{list-style:none;margin:0 auto;padding:0;max-width:600px;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.tabs a{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:16px;text-decoration:none;font-size:.68rem;font-weight:500;color:var(--muted);transition:color .2s,background .2s}
+.tabs a svg{width:24px;height:24px;transition:transform .3s}
+.tabs a[aria-current="page"]{color:var(--accent);font-weight:700;background:var(--surface2)}
+.tabs a[aria-current="page"] svg{transform:translateY(-2px) scale(1.12)}
+.tabs .badge{top:0;right:calc(50% - 26px)}
+
+/* Fiche produit */
+.sheet-bg{position:fixed;inset:0;z-index:70;background:rgba(20,8,16,.55);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet-bg.on{opacity:1;pointer-events:auto}
+.sheet{width:100%;max-width:560px;max-height:92%;overflow-y:auto;background:var(--bg);border-radius:28px 28px 0 0;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));transform:translateY(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.sheet-bg.on .sheet{transform:none}
+.sheet .art{border-radius:22px;aspect-ratio:4/3}
+.sheet h2{font-size:2rem;margin-top:14px}
+.sheet .cat{color:var(--muted);font-size:.85rem}
+.sheet p.d{margin:10px 0 16px}
+.sheet-top{display:flex;justify-content:flex-end}
+.sheet textarea.field{resize:none;line-height:1.45;font-size:16px}
+.sheet .stack{display:grid;gap:10px;margin-top:12px}
+.sheet .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sheet .price{font-family:var(--display);font-size:2rem;color:var(--accent)}
+
+/* Message flottant */
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);z-index:80;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+
+<header class="top wrap">
+  <a class="brand" href="#accueil" aria-label="DORCAS, accueil">DORCAS<small>Beauté &amp; Boutique</small></a>
+  <a class="icon-btn" href="#panier" aria-label="Voir le panier">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+    <span class="badge" id="hb" hidden>0</span>
+  </a>
+</header>
+
+<main class="wrap">
+  <!-- ACCUEIL -->
+  <section class="view" id="v-accueil">
+    <div class="hero rise">
+      <span class="blob a"></span><span class="blob b"></span>
+      <div class="eyebrow">Bouaké · Côte d'Ivoire</div>
+      <h1>DORCAS<em>Beauté &amp; Boutique</em></h1>
+      <p class="lead">Soins, maquillage, parfums et accessoires choisis pour sublimer votre beauté.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#boutique" data-all="1">Découvrir la boutique</a>
+        <a class="btn ghost" href="#rdv">Prendre rendez-vous</a>
+        <a class="btn ghost" id="heroWa" href="#" target="_blank" rel="noopener">
+          Écrire sur WhatsApp</a>
+      </div>
+      <div class="float-art" id="heroArt" aria-hidden="true"></div>
+    </div>
+
+    <div class="marquee rise" aria-hidden="true"><div id="marq"></div></div>
+
+    <div class="sec rise">
+      <div class="sec-head"><h2>À <i>découvrir</i></h2></div>
+      <div class="slider" id="slider"></div>
+      <div class="dots" id="dots"></div>
+    </div>
+
+    <div class="sec rise">
+      <div class="promo-rdv">
+        <h2>Rendez-vous à la boutique</h2>
+        <p>Pose de cils, maquillage, ongles et bien d'autres soins avec DORCAS, à Bouaké.</p>
+        <div class="svc-mini" id="svcMini"></div>
+        <div class="cta-row"><a class="btn primary" href="#rdv">Réserver un moment</a></div>
+      </div>
+    </div>
+
+    <div class="sec rise">
+      <div class="sec-head"><h2>Nos univers</h2><a href="#boutique" data-all="1">Tout voir</a></div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+
+    <div class="sec rise">
+      <div class="sec-head"><h2>Les <i>préférées</i></h2><a href="#boutique" data-all="1">Voir plus</a></div>
+      <div class="hrow" id="homeRow"></div>
+    </div>
+
+    <div class="sec rise">
+      <div class="sec-head"><h2>Commander simplement</h2></div>
+      <div class="why">
+        <div><b>1. Choisissez</b><p>Parcourez la boutique et ajoutez vos produits au panier.</p></div>
+        <div><b>2. Envoyez</b><p>Votre commande part sur WhatsApp, déjà rédigée.</p></div>
+        <div><b>3. Recevez</b><p>DORCAS confirme, puis livraison ou retrait en boutique à Bouaké.</p></div>
+      </div>
+    </div>
+
+    <div class="contact rise">
+      <h2>Passer voir DORCAS</h2>
+      <p>Bouaké, vers le château.</p>
+      <div class="tel num" id="telShow">07 00 62 04 30</div>
+      <div class="cta-row">
+        <a class="btn wa" id="contactWa" href="#" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+        <button class="btn ghost" type="button" id="copyTel">Copier le numéro</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOUTIQUE -->
+  <section class="view" id="v-boutique" hidden>
+    <h2 class="title rise">La <i>boutique</i></h2>
+    <div class="tools rise">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg>
+        <input id="q" type="search" placeholder="Rechercher un produit" autocomplete="off" aria-label="Rechercher un produit">
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Catégories"></div>
+    </div>
+    <div class="meta rise">
+      <span id="count" class="num"></span>
+      <select id="sort" class="field" aria-label="Trier">
+        <option value="pop">Sélection</option>
+        <option value="asc">Prix croissant</option>
+        <option value="desc">Prix décroissant</option>
+        <option value="az">Nom A à Z</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Prix indicatifs en FCFA, confirmés par DORCAS à la commande.</p>
+  </section>
+
+  <!-- RENDEZ-VOUS -->
+  <section class="view" id="v-rdv" hidden>
+    <h2 class="title rise">Prendre <i>rendez-vous</i></h2>
+    <p class="help rise" style="margin-bottom:14px">Choisissez vos prestations, un jour et un moment. DORCAS vous confirme le rendez-vous sur WhatsApp.</p>
+    <form class="panel rise" id="rdvForm" novalidate>
+      <h3>1. Vos prestations</h3>
+      <div class="svc-grid" id="svc" role="group" aria-label="Prestations"></div>
+      <span class="err" id="e-svc"></span>
+      <h3>2. Quand ?</h3>
+      <div class="two">
+        <label for="r-date">Jour souhaité<input class="field" id="r-date" type="date"><span class="err" id="e-date"></span></label>
+        <label for="r-time">Moment<select class="field" id="r-time"><option>Matin</option><option>Après-midi</option><option>Fin de journée</option><option>Heure précise</option></select></label>
+      </div>
+      <label for="r-hour" id="hourLabel" hidden>Heure précise<input class="field" id="r-hour" type="time"></label>
+      <h3>3. Vos informations</h3>
+      <label for="r-name">Nom<input class="field" id="r-name" autocomplete="name" placeholder="Votre nom"><span class="err" id="e-rname"></span></label>
+      <label for="r-phone">Téléphone<input class="field" id="r-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07 00 00 00 00"><span class="err" id="e-rphone"></span></label>
+      <label for="r-note">Précisions <span>(style souhaité, occasion, remarque)</span><textarea class="field" id="r-note" rows="2" placeholder="Facultatif"></textarea></label>
+      <a class="btn wa" id="rdvSend" href="#rdv" target="_blank" rel="noopener" aria-disabled="true">Demander ce rendez-vous sur WhatsApp</a>
+      <div class="two"><button class="btn ghost" type="button" data-act="copyrdv">Copier le message</button><a class="btn ghost" id="rdvAlt" href="#rdv" target="_blank" rel="noopener" aria-disabled="true">Ouvrir WhatsApp autrement</a></div>
+      <p class="help">Si WhatsApp ne s'ouvre pas : touchez « Copier le message », puis collez-le dans une discussion avec le <b class="num">07 00 62 04 30</b>.</p>
+      <p class="help">Un message prêt à envoyer s'ouvre dans WhatsApp. Le rendez-vous est confirmé quand DORCAS vous répond.</p>
+    </form>
+    <div class="rdv-info"><b>Boutique DORCAS</b><span>Bouaké, vers le château</span><span class="num">07 00 62 04 30</span></div>
+  </section>
+
+  <!-- FAVORIS -->
+  <section class="view" id="v-favoris" hidden>
+    <h2 class="title rise">Mes <i>favoris</i></h2>
+    <div class="grid" id="favGrid"></div>
+  </section>
+
+  <!-- PANIER -->
+  <section class="view" id="v-panier" hidden>
+    <h2 class="title rise">Mon <i>panier</i></h2>
+    <div id="cartBody"></div>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Navigation principale">
+  <ul>
+    <li><a href="#accueil" data-tab="accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Accueil</a></li>
+    <li><a href="#boutique" data-tab="boutique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.500-5h-13z"/><path d="M5 9v11h14V9"/><path d="M9 20v-5h6v5"/></svg>Boutique</a></li>
+    <li><a href="#rdv" data-tab="rdv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>RDV</a></li>
+    <li><a href="#favoris" data-tab="favoris"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg>Favoris<span class="badge" id="fb" hidden>0</span></a></li>
+    <li><a href="#panier" data-tab="panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Panier<span class="badge" id="nb" hidden>0</span></a></li>
+  </ul>
+</nav>
+
+<div class="sheet-bg" id="sheetBg" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" id="sheet"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var WA_NUM="2250700620430", TEL_SHOW="07 00 62 04 30";
+var CATS=["Soins","Maquillage","Parfums","Cheveux","Accessoires"];
+var CAT_NOTE={Soins:"Visage et corps",Maquillage:"Teint, lèvres, yeux",Parfums:"Eaux et brumes",Cheveux:"Huiles et soins",Accessoires:"Pinceaux, trousses"};
+var CAT_ICON={Soins:"jar",Maquillage:"lip",Parfums:"perfume",Cheveux:"bottle",Accessoires:"brush"};
+var CAT_TINT={Soins:"#D98BA0",Maquillage:"#C2476B",Parfums:"#9B5FA8",Cheveux:"#C98A5A",Accessoires:"#6E9C94"};
+
+/* Catalogue : modifier cette liste pour changer les produits et les prix. */
+var PRODUCTS=[
+ {id:1,name:"Sérum éclat vitamine C",cat:"Soins",price:8500,type:"bottle",tint:"#E8A04F",tag:"Populaire",desc:"Un sérum léger pour un teint plus lumineux. À appliquer matin et soir sur peau propre."},
+ {id:2,name:"Crème hydratante au karité",cat:"Soins",price:6000,type:"jar",tint:"#D98BA0",desc:"Hydratation longue durée pour le visage et le corps, texture riche et douce."},
+ {id:3,name:"Beurre de karité pur",cat:"Soins",price:3500,type:"jar",tint:"#E3C58A",tag:"Populaire",desc:"Beurre naturel pour nourrir la peau, les mains, les lèvres et les cheveux secs."},
+ {id:4,name:"Huile de coco vierge",cat:"Cheveux",price:3000,type:"bottle",tint:"#8FB6A8",desc:"Huile polyvalente pour les cheveux et le corps. Une petite quantité suffit."},
+ {id:5,name:"Huile fortifiante cheveux",cat:"Cheveux",price:4500,type:"bottle",tint:"#C98A5A",tag:"Nouveau",desc:"Masser le cuir chevelu pour soutenir la pousse et apporter de la brillance."},
+ {id:6,name:"Rouge à lèvres mat rose",cat:"Maquillage",price:3500,type:"lip",tint:"#D14D78",tag:"Populaire",desc:"Couleur intense et confortable, tenue longue durée, fini mat velouté."},
+ {id:7,name:"Gloss repulpant",cat:"Maquillage",price:2500,type:"lip",tint:"#F08CA6",desc:"Brillance douce et effet volume pour des lèvres éclatantes."},
+ {id:8,name:"Fond de teint fluide",cat:"Maquillage",price:7500,type:"bottle",tint:"#C99572",desc:"Couvrance modulable, fini naturel. Plusieurs teintes : précisez la vôtre à la commande."},
+ {id:9,name:"Palette 12 fards à paupières",cat:"Maquillage",price:9000,type:"palette",tint:"#B65A6E",tag:"Nouveau",desc:"Douze nuances nude et rosées, mates et irisées, pour le jour comme pour le soir."},
+ {id:10,name:"Mascara volume intense",cat:"Maquillage",price:4500,type:"brush",tint:"#4A3640",desc:"Cils plus épais et allongés, sans paquets, tenue toute la journée."},
+ {id:11,name:"Eau de parfum Rose Ambrée",cat:"Parfums",price:15000,type:"perfume",tint:"#B9769F",tag:"Populaire",desc:"Notes de rose, d'ambre et de musc blanc. Un sillage élégant et durable."},
+ {id:12,name:"Brume corporelle vanille",cat:"Parfums",price:5000,type:"perfume",tint:"#E3B08F",desc:"Une brume gourmande et fraîche pour parfumer le corps en douceur."},
+ {id:13,name:"Set de pinceaux maquillage",cat:"Accessoires",price:6500,type:"brush",tint:"#6E9C94",desc:"Pinceaux doux pour teint, joues et yeux, avec housse de rangement."},
+ {id:14,name:"Trousse de maquillage",cat:"Accessoires",price:4000,type:"bag",tint:"#9B4F7A",desc:"Trousse spacieuse et facile à nettoyer, idéale pour le sac ou le voyage."},
+ {id:15,name:"Bonnet en satin",cat:"Accessoires",price:2500,type:"bonnet",tint:"#C2476B",tag:"Nouveau",desc:"Protège les cheveux pendant la nuit et limite les frottements."}
+];
+var BY_ID={};PRODUCTS.forEach(function(p){BY_ID[p.id]=p});
+
+var ICONS={
+ lip:'<rect x="36" y="58" width="28" height="30" rx="4" fill="var(--ink)"/><rect x="40" y="46" width="20" height="14" rx="2" fill="var(--gold)"/><path d="M42 46V28Q50 14 58 28V46Z" fill="var(--t)"/>',
+ bottle:'<rect x="34" y="44" width="32" height="44" rx="8" fill="var(--t)"/><rect x="44" y="30" width="12" height="16" rx="3" fill="var(--ink)"/><path d="M45 30Q50 12 55 30Z" fill="var(--gold)"/><rect x="40" y="58" width="20" height="16" rx="3" fill="#fff" opacity=".55"/>',
+ jar:'<rect x="26" y="48" width="48" height="36" rx="10" fill="var(--t)"/><rect x="24" y="36" width="52" height="16" rx="5" fill="var(--gold)"/><rect x="36" y="60" width="28" height="10" rx="3" fill="#fff" opacity=".55"/>',
+ perfume:'<rect x="30" y="46" width="40" height="42" rx="10" fill="var(--t)"/><rect x="42" y="34" width="16" height="14" rx="2" fill="var(--gold)"/><rect x="38" y="20" width="24" height="16" rx="4" fill="var(--ink)"/><circle cx="50" cy="67" r="9" fill="#fff" opacity=".5"/>',
+ brush:'<rect x="46" y="44" width="8" height="44" rx="4" fill="var(--ink)"/><path d="M40 46 42 26Q50 8 58 26L60 46Z" fill="var(--t)"/><rect x="42" y="44" width="16" height="6" fill="var(--gold)"/>',
+ bag:'<rect x="22" y="40" width="56" height="42" rx="10" fill="var(--t)"/><path d="M36 40Q36 24 50 24Q64 24 64 40" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><rect x="44" y="52" width="12" height="8" rx="3" fill="var(--gold)"/>',
+ palette:'<rect x="18" y="30" width="64" height="46" rx="8" fill="var(--ink)"/><circle cx="34" cy="46" r="8" fill="var(--t)"/><circle cx="54" cy="46" r="8" fill="var(--gold)"/><circle cx="34" cy="64" r="6" fill="#fff" opacity=".6"/><circle cx="54" cy="64" r="6" fill="var(--t)" opacity=".7"/><circle cx="70" cy="55" r="5" fill="#fff" opacity=".45"/>',
+ bonnet:'<path d="M24 66Q24 28 50 28Q76 28 76 66Z" fill="var(--t)"/><path d="M22 66H78V74Q50 84 22 74Z" fill="var(--gold)"/><path d="M38 40Q50 34 60 40" stroke="#fff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>'
+};
+function icon(type,tint){return '<svg viewBox="0 0 100 100" style="--t:'+tint+'" aria-hidden="true">'+(ICONS[type]||ICONS.jar)+'</svg>'}
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fcfa(n){return n.toLocaleString("fr-FR")+" FCFA"}
+function $(id){return document.getElementById(id)}
+
+/* Mémoire locale : panier et favoris restent sur ce téléphone. */
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var cart=load("dorcas.cart",{}), favs=load("dorcas.favs",[]);
+var cat="Tous", q="", sortBy="pop";
+Object.keys(cart).forEach(function(id){if(!BY_ID[id]||!(cart[id]>0))delete cart[id]});
+favs=favs.filter(function(id){return BY_ID[id]});
+
+function waLink(text){return "https://wa.me/"+WA_NUM+(text?"?text="+encodeURIComponent(text):"")}
+function cartCount(){return Object.keys(cart).reduce(function(s,k){return s+cart[k]},0)}
+function cartTotal(){return Object.keys(cart).reduce(function(s,k){return s+cart[k]*BY_ID[k].price},0)}
+
+var toastT;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},2000)}
+
+function setBadge(el,n){var was=el.textContent;el.textContent=n;el.hidden=!n;if(String(n)!==was&&n){el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}}
+function updateBadges(){var c=cartCount();setBadge($("hb"),c);setBadge($("nb"),c);setBadge($("fb"),favs.length)}
+
+/* Cartes */
+var HEART='<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg>';
+var PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+function isFav(id){return favs.indexOf(id)>-1}
+function card(p){
+  return '<article class="card"><div class="art" style="--t:'+p.tint+'"><button class="art" style="position:absolute;inset:0;aspect-ratio:auto;background:none" data-act="open" data-id="'+p.id+'" aria-label="Voir '+esc(p.name)+'">'+icon(p.type,p.tint)+'</button>'+
+   (p.tag?'<span class="tagp">'+esc(p.tag)+'</span>':'')+
+   '<button class="fav" data-act="fav" data-id="'+p.id+'" aria-pressed="'+isFav(p.id)+'" aria-label="Favori : '+esc(p.name)+'">'+HEART+'</button></div>'+
+   '<div class="info"><h3>'+esc(p.name)+'</h3><span class="cat">'+esc(p.cat)+'</span>'+
+   '<div class="buy"><span class="price num">'+p.price.toLocaleString("fr-FR")+' <small>FCFA</small></span>'+
+   '<button class="add" data-act="add" data-id="'+p.id+'" aria-label="Ajouter '+esc(p.name)+' au panier">'+PLUS+'</button></div></div></article>';
+}
+function emptyBlock(svg,msg,btn){return '<div class="empty">'+svg+'<p>'+msg+'</p>'+(btn||'')+'</div>'}
+var BAGSVG='<svg viewBox="0 0 100 100" style="--t:#D98BA0" aria-hidden="true">'+ICONS.bag+'</svg>';
+
+function filtered(){
+  var list=PRODUCTS.filter(function(p){
+    if(cat!=="Tous"&&p.cat!==cat)return false;
+    if(q){var s=(p.name+" "+p.cat+" "+p.desc).toLowerCase();if(s.indexOf(q.toLowerCase())<0)return false}
+    return true});
+  if(sortBy==="asc")list.sort(function(a,b){return a.price-b.price});
+  else if(sortBy==="desc")list.sort(function(a,b){return b.price-a.price});
+  else if(sortBy==="az")list.sort(function(a,b){return a.name.localeCompare(b.name,"fr")});
+  return list;
+}
+function renderChips(){
+  $("chips").innerHTML=["Tous"].concat(CATS).map(function(c){return '<button class="chip" data-act="cat" data-cat="'+c+'" aria-pressed="'+(c===cat)+'">'+c+'</button>'}).join("");
+}
+function renderGrid(){
+  var l=filtered();
+  $("count").textContent=l.length+(l.length>1?" produits":" produit");
+  $("grid").innerHTML=l.length?l.map(card).join(""):emptyBlock(BAGSVG,"Aucun produit ne correspond. Essayez un autre mot ou une autre catégorie.",'<button class="btn ghost" data-act="reset">Tout afficher</button>');
+  $("grid").style.gridTemplateColumns=l.length?"":"1fr";
+}
+function renderFavs(){
+  var l=favs.map(function(id){return BY_ID[id]});
+  $("favGrid").innerHTML=l.length?l.map(card).join(""):emptyBlock('<svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg>',"Touchez le cœur d'un produit pour le retrouver ici.",'<a class="btn primary" href="#boutique">Voir la boutique</a>');
+  $("favGrid").style.gridTemplateColumns=l.length?"":"1fr";
+}
+
+/* Panier + commande WhatsApp */
+function orderText(){
+  var f=formVals(), lines=Object.keys(cart).map(function(id){var p=BY_ID[id];return "- "+cart[id]+" x "+p.name+" : "+fcfa(cart[id]*p.price)});
+  var t="Bonjour DORCAS, je souhaite commander :\n"+lines.join("\n")+"\n\nTotal produits : "+fcfa(cartTotal())+"\n";
+  t+="Mode : "+f.mode+"\n";
+  if(f.mode==="Livraison à Bouaké"&&f.quartier)t+="Quartier : "+f.quartier+"\n";
+  t+="Paiement : "+f.pay+"\nNom : "+f.name+"\nTéléphone : "+f.phone;
+  if(f.note)t+="\nPrécisions : "+f.note;
+  t+="\n\nMerci de me confirmer la disponibilité et les frais de livraison éventuels.";
+  return t;
+}
+function formVals(){
+  var g=function(id){var e=$(id);return e?e.value.trim():""};
+  return {name:g("f-name"),phone:g("f-phone"),mode:g("f-mode")||"Livraison à Bouaké",quartier:g("f-quartier"),pay:g("f-pay")||"Paiement à la livraison",note:g("f-note")};
+}
+function validate(show){
+  var f=formVals(), ok=true, msgs={name:"",phone:"",quartier:""};
+  if(f.name.length<2){ok=false;msgs.name="Indiquez votre nom."}
+  if(f.phone.replace(/\D/g,"").length<8){ok=false;msgs.phone="Indiquez un numéro valide."}
+  if(f.mode==="Livraison à Bouaké"&&f.quartier.length<2){ok=false;msgs.quartier="Indiquez votre quartier."}
+  if(show){["name","phone","quartier"].forEach(function(k){var e=$("e-"+k);if(e)e.textContent=msgs[k]})}
+  return ok;
+}
+function refreshSend(){
+  var a=$("sendWa");if(!a)return;
+  var ok=validate(false);
+  a.setAttribute("aria-disabled",ok?"false":"true");
+  a.href=ok?waLink(orderText()):"#panier";
+}
+function renderCart(){
+  var ids=Object.keys(cart), body=$("cartBody");
+  if(!ids.length){body.innerHTML=emptyBlock(BAGSVG,"Votre panier est vide pour le moment.",'<a class="btn primary" href="#boutique">Découvrir la boutique</a>');return}
+  var keep=formVals();
+  var h='<div class="lines">'+ids.map(function(id){var p=BY_ID[id];
+    return '<div class="line"><div class="art" style="--t:'+p.tint+'">'+icon(p.type,p.tint)+'</div><div style="min-width:0"><h3>'+esc(p.name)+'</h3><div class="price num">'+fcfa(p.price)+'</div><button class="rm" data-act="rm" data-id="'+id+'">Retirer</button></div>'+
+    '<div class="qty"><button data-act="dec" data-id="'+id+'" aria-label="Moins">−</button><output class="num">'+cart[id]+'</output><button data-act="inc" data-id="'+id+'" aria-label="Plus">+</button></div></div>'}).join("")+'</div>';
+  h+='<div class="sum"><span>Total produits</span><b class="num">'+fcfa(cartTotal())+'</b></div><p class="help" style="margin:0 4px">Les frais de livraison éventuels sont confirmés avec vous sur WhatsApp.</p>';
+  h+='<form class="panel" id="orderForm" novalidate><h3>Vos informations</h3>'+
+   '<label for="f-name">Nom<input class="field" id="f-name" autocomplete="name" placeholder="Votre nom"><span class="err" id="e-name"></span></label>'+
+   '<label for="f-phone">Téléphone<input class="field" id="f-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07 00 00 00 00"><span class="err" id="e-phone"></span></label>'+
+   '<div class="two"><label for="f-mode">Réception<select class="field" id="f-mode"><option>Livraison à Bouaké</option><option>Retrait en boutique (vers le château)</option></select></label>'+
+   '<label for="f-pay">Paiement<select class="field" id="f-pay"><option>Paiement à la livraison</option><option>Mobile Money (à confirmer sur WhatsApp)</option></select></label></div>'+
+   '<label for="f-quartier" id="qLabel">Quartier à Bouaké<input class="field" id="f-quartier" placeholder="Votre quartier"><span class="err" id="e-quartier"></span></label>'+
+   '<label for="f-note">Précisions <span>(teinte, taille, remarque)</span><textarea class="field" id="f-note" rows="2" placeholder="Facultatif"></textarea></label>'+
+   '<a class="btn wa" id="sendWa" href="#panier" target="_blank" rel="noopener" aria-disabled="true">Envoyer ma commande sur WhatsApp</a>'+
+   '<p class="help">Un message prêt à envoyer s\'ouvre dans WhatsApp. Vérifiez-le, puis touchez Envoyer.</p>'+
+   '<div class="two"><button class="btn ghost" type="button" data-act="copyorder">Copier la commande</button><button class="btn ghost" type="button" data-act="clear">Vider le panier</button></div></form>';
+  body.innerHTML=h;
+  Object.keys(keep).forEach(function(k){var m={name:"f-name",phone:"f-phone",mode:"f-mode",quartier:"f-quartier",pay:"f-pay",note:"f-note"}[k],e=$(m);if(e&&keep[k])e.value=keep[k]});
+  var mem=load("dorcas.me",null);if(mem){if(!$("f-name").value)$("f-name").value=mem.name||"";if(!$("f-phone").value)$("f-phone").value=mem.phone||"";if(!$("f-quartier").value)$("f-quartier").value=mem.quartier||""}
+  toggleQuartier();refreshSend();
+}
+function toggleQuartier(){var l=$("qLabel"),m=$("f-mode");if(l&&m)l.hidden=m.value!=="Livraison à Bouaké"}
+
+/* Actions */
+function addToCart(id,n){cart[id]=(cart[id]||0)+(n||1);save("dorcas.cart",cart);updateBadges();toast("Ajouté au panier : "+BY_ID[id].name)}
+function setQty(id,n){if(n<=0)delete cart[id];else cart[id]=n;save("dorcas.cart",cart);updateBadges();renderCart()}
+function toggleFav(id){var i=favs.indexOf(id);if(i>-1)favs.splice(i,1);else favs.push(id);save("dorcas.favs",favs);updateBadges();
+  document.querySelectorAll('.fav[data-id="'+id+'"]').forEach(function(b){b.setAttribute("aria-pressed",isFav(id))});
+  if(currentView==="favoris")renderFavs();
+  toast(isFav(id)?"Ajouté aux favoris":"Retiré des favoris")}
+
+/* Fiche produit */
+var lastFocus=null;
+function openSheet(id){
+  var p=BY_ID[id];lastFocus=document.activeElement;
+  $("sheet").innerHTML='<div class="sheet-top"><button class="icon-btn" data-act="close" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'+
+   '<div class="art" style="--t:'+p.tint+'">'+icon(p.type,p.tint)+'</div><h2 id="shTitle">'+esc(p.name)+'</h2><div class="cat">'+esc(p.cat)+(p.tag?' · '+esc(p.tag):'')+'</div><p class="d">'+esc(p.desc)+'</p>'+
+   '<div class="row"><span class="price num">'+fcfa(p.price)+'</span><div style="display:flex;gap:10px"><button class="fav" style="position:static" data-act="fav" data-id="'+p.id+'" aria-pressed="'+isFav(p.id)+'" aria-label="Favori">'+HEART+'</button><button class="btn primary" data-act="add" data-id="'+p.id+'">Ajouter au panier</button></div></div>';
+  var bg=$("sheetBg");bg.classList.add("on");bg.setAttribute("aria-hidden","false");
+  setTimeout(function(){var c=$("sheet").querySelector("[data-act=close]");if(c)c.focus()},50);
+}
+/* Écran « message prêt » : le message reste visible et copiable même si WhatsApp ne s'ouvre pas. */
+function openSend(text){
+  lastFocus=document.activeElement;
+  $("sheet").innerHTML='<div class="sheet-top"><button class="icon-btn" data-act="close" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'+
+   '<h2 id="shTitle">Votre message est prêt</h2><p class="d">Si WhatsApp ne s\'est pas ouvert, copiez le message ci-dessous, puis collez-le dans une discussion avec le <b class="num">'+TEL_SHOW+'</b>.</p>'+
+   '<textarea class="field" id="sendText" rows="9" readonly aria-label="Message à envoyer"></textarea>'+
+   '<div class="stack"><button class="btn primary" type="button" data-act="copysend">Copier le message</button>'+
+   '<a class="btn wa" href="'+esc(waLink(text))+'" target="_blank" rel="noopener">Ouvrir WhatsApp</a>'+
+   '<a class="btn ghost" href="'+esc("whatsapp://send?phone="+WA_NUM+"&text="+encodeURIComponent(text))+'">Ouvrir l\'application WhatsApp</a>'+
+   '<button class="btn ghost" type="button" data-act="copynum">Copier le numéro</button></div>';
+  $("sendText").value=text;
+  var bg=$("sheetBg");bg.classList.add("on");bg.setAttribute("aria-hidden","false");
+}
+function copyText(txt,okMsg,ta){
+  function fallback(){
+    if(ta){try{ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length)}catch(e){}}
+    toast("Texte sélectionné : touchez Copier dans le menu du téléphone");
+  }
+  try{navigator.clipboard.writeText(txt).then(function(){toast(okMsg)},fallback)}catch(e){fallback()}
+}
+function closeSheet(){var bg=$("sheetBg");bg.classList.remove("on");bg.setAttribute("aria-hidden","true");if(lastFocus&&lastFocus.focus){try{lastFocus.focus()}catch(e){}}}
+
+document.addEventListener("click",function(ev){
+  var all=ev.target.closest("[data-all]");if(all){cat="Tous";q="";}
+  var nav=ev.target.closest("a[href^='#']");
+  if(nav&&!nav.target&&nav.id!=="sendWa"&&nav.id!=="rdvSend"){
+    var dest=nav.getAttribute("href").slice(1);
+    if(VIEWS.indexOf(dest)>-1){ev.preventDefault();go(dest);return}
+  }
+  if(ev.target===$("sheetBg")){closeSheet();return}
+  var t=ev.target.closest("[data-act]");if(!t)return;
+  var act=t.getAttribute("data-act"), id=Number(t.getAttribute("data-id"));
+  if(act==="add"){ev.stopPropagation();addToCart(id,1);t.animate&&t.animate([{transform:"scale(1)"},{transform:"scale(1.25)"},{transform:"scale(1)"}],{duration:350})}
+  else if(act==="fav"){ev.stopPropagation();toggleFav(id)}
+  else if(act==="open"){openSheet(id)}
+  else if(act==="close"){closeSheet()}
+  else if(act==="cat"){cat=t.getAttribute("data-cat");renderChips();renderGrid()}
+  else if(act==="reset"){cat="Tous";q="";$("q").value="";renderChips();renderGrid()}
+  else if(act==="inc"){setQty(String(id),(cart[id]||0)+1)}
+  else if(act==="dec"){setQty(String(id),(cart[id]||0)-1)}
+  else if(act==="rm"){setQty(String(id),0)}
+  else if(act==="clear"){cart={};save("dorcas.cart",cart);updateBadges();renderCart();toast("Panier vidé")}
+  else if(act==="copyorder"){
+    if(!validate(true)){toast("Complétez vos informations");return}
+    var txt=orderText();
+    try{navigator.clipboard.writeText(txt).then(function(){toast("Commande copiée")},function(){toast("Copie impossible, utilisez WhatsApp")})}catch(e){toast("Copie impossible, utilisez WhatsApp")}
+  }
+  else if(act==="copysend"){var ta=$("sendText");copyText(ta?ta.value:"","Message copié, collez-le dans WhatsApp",ta)}
+  else if(act==="copynum"){copyText("0700620430","Numéro copié",null)}
+  else if(act==="gocat"){cat=t.getAttribute("data-cat");q="";go("boutique")}
+  else if(act==="gofilter"){cat=t.getAttribute("data-cat");q="";go("boutique")}
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
+document.addEventListener("input",function(e){
+  if(e.target.id==="q"){q=e.target.value.trim();renderGrid()}
+  else if(e.target.closest&&e.target.closest("#orderForm")){refreshSend();if(e.target.id==="f-mode")toggleQuartier()}
+});
+document.addEventListener("change",function(e){
+  if(e.target.id==="sort"){sortBy=e.target.value;renderGrid()}
+  else if(e.target.closest&&e.target.closest("#orderForm")){toggleQuartier();refreshSend()}
+});
+document.addEventListener("click",function(e){
+  var a=e.target.closest("#sendWa");if(!a)return;
+  if(!validate(true)){e.preventDefault();toast("Complétez vos informations");return}
+  a.href=waLink(orderText());
+  var f=formVals();save("dorcas.me",{name:f.name,phone:f.phone,quartier:f.quartier});
+  var ot=orderText();setTimeout(function(){openSend(ot)},700);
+});
+
+/* Accueil : contenu dynamique */
+function buildHome(){
+  $("heroArt").innerHTML=icon("perfume","#B9769F")+icon("lip","#D14D78")+icon("jar","#E8A04F");
+  var m="<span>Commande par WhatsApp</span><span>Retrait en boutique à Bouaké</span><span>Soins, maquillage, parfums</span><span>Choisis avec soin</span>";
+  $("marq").innerHTML=m+m+m+m;
+  $("catGrid").innerHTML=CATS.map(function(c){return '<button class="cat-tile" data-act="gocat" data-cat="'+c+'">'+icon(CAT_ICON[c],CAT_TINT[c])+'<b>'+c+'</b><span>'+CAT_NOTE[c]+'</span></button>'}).join("");
+  var slides=[
+   {t:"Nouveautés",s:"Les derniers arrivages de la boutique",bg:"linear-gradient(135deg,#7B2D58,#C2476B)",ic:"lip",tint:"#F5C6D4",cat:"Tous"},
+   {t:"Routine soin",s:"Karité, sérums et crèmes pour une peau douce",bg:"linear-gradient(135deg,#9A6B3B,#D9A25A)",ic:"jar",tint:"#FBE3B6",cat:"Soins"},
+   {t:"Idées cadeaux",s:"Parfums et accessoires à offrir",bg:"linear-gradient(135deg,#4F3A78,#9B5FA8)",ic:"perfume",tint:"#E9D4F5",cat:"Parfums"}
+  ];
+  $("slider").innerHTML=slides.map(function(s){return '<button class="slide" style="background:'+s.bg+'" data-act="gofilter" data-cat="'+s.cat+'"><span style="position:absolute;right:10px;top:10px">'+icon(s.ic,s.tint).replace('<svg','<svg style="position:static;width:92px;height:92px;--t:'+s.tint+'"')+'</span><h3>'+s.t+'</h3><span>'+s.s+'</span></button>'}).join("");
+  $("dots").innerHTML=slides.map(function(_,i){return '<i class="'+(i?'':'on')+'"></i>'}).join("");
+  var fav=PRODUCTS.filter(function(p){return p.tag==="Populaire"||p.tag==="Nouveau"});
+  $("homeRow").innerHTML=fav.map(card).join("");
+  var tel=waLink("Bonjour DORCAS, j'ai une question sur vos produits.");
+  $("heroWa").href=tel;$("contactWa").href=tel;
+  $("telShow").textContent=TEL_SHOW;
+}
+var sl,slIdx=0,slPause=0;
+function initSlider(){
+  sl=$("slider");var dots=$("dots").children;
+  sl.addEventListener("scroll",function(){var w=sl.firstElementChild.offsetWidth+12;slIdx=Math.round(sl.scrollLeft/w);for(var i=0;i<dots.length;i++)dots[i].className=i===slIdx?"on":""},{passive:true});
+  ["pointerdown","touchstart","wheel"].forEach(function(n){sl.addEventListener(n,function(){slPause=Date.now()+12000},{passive:true})});
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    setInterval(function(){
+      if(document.hidden||currentView!=="accueil"||Date.now()<slPause)return;
+      var n=(slIdx+1)%dots.length, w=sl.firstElementChild.offsetWidth+12;
+      sl.scrollTo({left:n*w,behavior:"smooth"});
+    },4500);
+  }
+}
+$("copyTel")&&$("copyTel").addEventListener("click",function(){
+  try{navigator.clipboard.writeText("0700620430").then(function(){toast("Numéro copié")},function(){toast("Numéro : "+TEL_SHOW)})}catch(e){toast("Numéro : "+TEL_SHOW)}
+});
+
+/* Rendez-vous */
+var SERVICES=[
+ {n:"Pose de cils",d:"Extensions de cils, pose et retouche"},
+ {n:"Maquillage",d:"Jour, soirée, mariage, événement"},
+ {n:"Ongles",d:"Manucure, pédicure, pose"},
+ {n:"Soin du visage",d:"Nettoyage et soin de la peau"},
+ {n:"Sourcils",d:"Entretien et mise en forme"},
+ {n:"Coiffure",d:"Coiffure et soin des cheveux"},
+ {n:"Autre demande",d:"Dites-nous ce qu'il vous faut"}
+];
+var rdvSel=[];
+function renderRdv(){
+  $("svc").innerHTML=SERVICES.map(function(s){return '<button type="button" class="svc" data-act="svc" data-n="'+esc(s.n)+'" aria-pressed="'+(rdvSel.indexOf(s.n)>-1)+'"><b>'+esc(s.n)+'</b><span>'+esc(s.d)+'</span></button>'}).join("");
+  var d=$("r-date"),t=new Date(),m=t.getMonth()+1,dd=t.getDate();
+  d.min=t.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(dd<10?"0":"")+dd;
+  var mem=load("dorcas.me",null);if(mem){if(!$("r-name").value)$("r-name").value=mem.name||"";if(!$("r-phone").value)$("r-phone").value=mem.phone||""}
+  $("hourLabel").hidden=$("r-time").value!=="Heure précise";
+  refreshRdv();
+}
+function dateFr(v){try{var d=new Date(v+"T12:00:00");return d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}catch(e){return v}}
+function rdvVals(){var g=function(i){var e=$(i);return e?e.value.trim():""};return {date:g("r-date"),time:g("r-time"),hour:g("r-hour"),name:g("r-name"),phone:g("r-phone"),note:g("r-note")}}
+function rdvValid(show){
+  var f=rdvVals(),ok=true,m={svc:"",date:"",rname:"",rphone:""};
+  if(!rdvSel.length){ok=false;m.svc="Choisissez au moins une prestation."}
+  var min=$("r-date").min;
+  if(!f.date||(min&&f.date<min)){ok=false;m.date="Choisissez un jour à partir d'aujourd'hui."}
+  if(f.name.length<2){ok=false;m.rname="Indiquez votre nom."}
+  if(f.phone.replace(/\D/g,"").length<8){ok=false;m.rphone="Indiquez un numéro valide."}
+  if(show){$("e-svc").textContent=m.svc;$("e-date").textContent=m.date;$("e-rname").textContent=m.rname;$("e-rphone").textContent=m.rphone}
+  return ok;
+}
+function rdvText(){
+  var f=rdvVals(),when=f.time==="Heure précise"&&f.hour?"vers "+f.hour.replace(":","h"):f.time.toLowerCase();
+  var t="Bonjour DORCAS, je souhaite prendre rendez-vous à la boutique :\nPrestations : "+rdvSel.join(", ")+"\nJour souhaité : "+dateFr(f.date)+"\nMoment : "+when+"\nNom : "+f.name+"\nTéléphone : "+f.phone;
+  if(f.note)t+="\nPrécisions : "+f.note;
+  return t+"\n\nMerci de me confirmer la disponibilité.";
+}
+function waAlt(text){return "https://api.whatsapp.com/send?phone="+WA_NUM+(text?"&text="+encodeURIComponent(text):"")}
+function refreshRdv(){var a=$("rdvSend"),b=$("rdvAlt");if(!a)return;var ok=rdvValid(false);a.setAttribute("aria-disabled",ok?"false":"true");a.href=ok?waLink(rdvText()):"#rdv";
+  if(b){b.setAttribute("aria-disabled",ok?"false":"true");b.href=ok?waAlt(rdvText()):"#rdv"}}
+document.addEventListener("click",function(e){
+  var b=e.target.closest('[data-act="svc"]');
+  if(b){var n=b.getAttribute("data-n"),i=rdvSel.indexOf(n);if(i>-1)rdvSel.splice(i,1);else rdvSel.push(n);b.setAttribute("aria-pressed",i<0);refreshRdv();return}
+  var cp=e.target.closest('[data-act="copyrdv"]');
+  if(cp){
+    if(!rdvValid(true)){toast("Complétez le formulaire");return}
+    var tx=rdvText();
+    try{navigator.clipboard.writeText(tx).then(function(){toast("Message copié, collez-le dans WhatsApp")},function(){toast("Copie impossible, utilisez le bouton WhatsApp")})}catch(er){toast("Copie impossible, utilisez le bouton WhatsApp")}
+    return}
+  var a=e.target.closest("#rdvSend,#rdvAlt");if(!a)return;
+  if(!rdvValid(true)){e.preventDefault();toast("Complétez le formulaire");return}
+  a.href=a.id==="rdvAlt"?waAlt(rdvText()):waLink(rdvText());
+  var f=rdvVals(),old=load("dorcas.me",{})||{};save("dorcas.me",{name:f.name,phone:f.phone,quartier:old.quartier||""});
+  var rt=rdvText();setTimeout(function(){openSend(rt)},700);
+});
+document.addEventListener("input",function(e){if(e.target.closest&&e.target.closest("#rdvForm")){refreshRdv()}});
+document.addEventListener("change",function(e){
+  if(e.target.id==="r-time"){$("hourLabel").hidden=e.target.value!=="Heure précise"}
+  if(e.target.closest&&e.target.closest("#rdvForm")){refreshRdv()}
+});
+$("svcMini").innerHTML=SERVICES.slice(0,6).map(function(s){return "<span>"+esc(s.n)+"</span>"}).join("");
+
+/* Navigation par ancre */
+var VIEWS=["accueil","boutique","rdv","favoris","panier"], currentView="accueil";
+function readHash(){var n="";try{n=(location.hash||"").replace("#","")}catch(e){}return VIEWS.indexOf(n)<0?"accueil":n}
+/* Navigation par script : fonctionne même quand le lien est ouvert dans WhatsApp ou un autre navigateur intégré. */
+function go(n){
+  if(VIEWS.indexOf(n)<0)n="accueil";
+  show(n);
+  try{if(location.hash!=="#"+n)location.hash=n}catch(e){}
+}
+function route(){show(readHash())}
+function show(n){
+  currentView=n;
+  VIEWS.forEach(function(v){$("v-"+v).hidden=v!==n});
+  document.querySelectorAll(".tabs a").forEach(function(a){if(a.getAttribute("data-tab")===n)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(n==="boutique"){$("q").value=q;$("sort").value=sortBy;renderChips();renderGrid()}
+  if(n==="rdv")renderRdv();
+  if(n==="favoris")renderFavs();
+  if(n==="panier")renderCart();
+  closeSheet();window.scrollTo(0,0);
+}
+/* Stabilité : bloque le zoom au pincement et au double toucher, garde la page à la largeur de l'écran. */
+["gesturestart","gesturechange","gestureend"].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault()})});
+document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+window.addEventListener("scroll",function(){if(window.scrollX)window.scrollTo(0,window.scrollY)},{passive:true});
+window.addEventListener("hashchange",function(){var n=readHash();if(n!==currentView)show(n)});
+
+buildHome();initSlider();updateBadges();route();
+})();
+</script>
+
+</body></html>
